@@ -1,13 +1,22 @@
-//
-// Created by Adi on 12/14/2026.
-//
+#pragma once
+#include <HardwareSerial.h>
+#include "hal_interfaces.h"
+#include "packets.h"
 
-#ifndef HEXAPODPROJECT_VISION_UART_H
-#define HEXAPODPROJECT_VISION_UART_H
+namespace hexapod::hal {
 
+    class VisionUartLink : public IVisionSource {
+    public:
+        explicit VisionUartLink(HardwareSerial& serial);
 
-class vision_uart {
-};
+        bool init() override;
+        VisionObstacle poll(uint32_t now_ms) override;
 
+    private:
+        HardwareSerial& serial_;
+        uint8_t rx_buf_[sizeof(proto::VisionPacket)]{};
+        size_t rx_idx_ = 0;
+        VisionObstacle latest_{};
+    };
 
-#endif //HEXAPODPROJECT_VISION_UART_H
+}

@@ -1,13 +1,20 @@
-//
-// Created by Adi on 12/14/2026.
-//
+#pragma once
+#include "hal_interfaces.h"
 
-#ifndef HEXAPODPROJECT_FOOT_SENSORS_H
-#define HEXAPODPROJECT_FOOT_SENSORS_H
+namespace hexapod::hal {
 
+    class GpioFootSensors : public IFootSensors {
+    public:
+        explicit GpioFootSensors(uint32_t debounce_ms = 8);
 
-class foot_sensors {
-};
+        bool init() override;
+        FootTouch read(uint32_t now_ms) override;
 
+    private:
+        uint32_t debounce_ms_;
+        bool raw_state_[kNumLegs]{};
+        bool stable_state_[kNumLegs]{};
+        uint32_t last_change_ms_[kNumLegs]{};
+    };
 
-#endif //HEXAPODPROJECT_FOOT_SENSORS_H
+}

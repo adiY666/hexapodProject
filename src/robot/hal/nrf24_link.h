@@ -1,13 +1,22 @@
-//
-// Created by Adi on 12/14/2026.
-//
+#pragma once
+#include <RF24.h>
+#include <SPI.h>
+#include "hal_interfaces.h"
 
-#ifndef HEXAPODPROJECT_NRF24_LINK_H
-#define HEXAPODPROJECT_NRF24_LINK_H
+namespace hexapod::hal {
 
+    class Nrf24Link : public ICommandSource {
+    public:
+        Nrf24Link(SPIClass& spi, uint64_t pipe_addr = 0xE8E8F0F0E1LL);
 
-class nrf24_link {
-};
+        bool init() override;
+        VelocityCmd poll(uint32_t now_ms) override;
 
+    private:
+        SPIClass& spi_;
+        uint64_t pipe_addr_;
+        RF24 radio_;
+        VelocityCmd latest_{};
+    };
 
-#endif //HEXAPODPROJECT_NRF24_LINK_H
+}
