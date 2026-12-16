@@ -26,6 +26,7 @@ namespace hexapod {
         uint16_t pulseUsToTicks(float pulse_us) const;
         JointConfig& jointConfig(int idx) { return configs_[idx]; }
         const JointConfig& jointConfig(int idx) const { return configs_[idx]; }
+        const ConfigArray& configs() const { return configs_; }
 
     private:
         static float clampf(float x, float lo, float hi);

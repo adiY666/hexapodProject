@@ -1,5 +1,5 @@
 #pragma once
-#include "hal_interfaces.h"
+#include "../../../lib/hexapod_core/hal_interfaces.h"
 
 namespace hexapod::hal {
 

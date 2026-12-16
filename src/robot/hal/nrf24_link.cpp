@@ -1,5 +1,5 @@
 #include "nrf24_link.h"
-#include "packets.h"
+#include "../lib/hexapod_protocol/packets.h"
 #include "pins.h"
 
 namespace hexapod::hal {

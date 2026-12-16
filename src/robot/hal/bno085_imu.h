@@ -1,7 +1,7 @@
 #pragma once
 #include <Adafruit_BNO08x.h>
 #include <Wire.h>
-#include "hal_interfaces.h"
+#include "../../../lib/hexapod_core/hal_interfaces.h"
 
 namespace hexapod::hal {
 
